@@ -28,12 +28,10 @@ const storage = multer.diskStorage({
   },
 });
 
-// File filter (only images)
+// Only images
 const fileFilter = (req, file, cb) => {
   const allowed = /jpg|jpeg|png|webp/;
-  const ext = allowed.test(
-    path.extname(file.originalname).toLowerCase()
-  );
+  const ext = allowed.test(path.extname(file.originalname).toLowerCase());
   const mime = allowed.test(file.mimetype);
 
   if (ext && mime) cb(null, true);

@@ -3,51 +3,62 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import multer from 'multer';
 
-import connectDB from './config/db.js';
-
-import projectRoutes from './routes/project.route.js';
-import clientRoutes from './routes/client.routes.js';
-import contactRoutes from './routes/contact.routes.js';
-import newsletterRoutes from './routes/newsletter.routes.js';
-import adminAuthRoutes from './routes/adminAuth.routes.js';
+import projectRoutes from './routes/projectRoutes.js';
+import clientRoutes from './routes/clientRoutes.js';
+import contactRoutes from './routes/contactRoutes.js';
+import newsletterRoutes from './routes/newsletterRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 dotenv.config();
 
 const app = express();
 
-/* -------------------- Middleware -------------------- */
-app.use(
-  cors({
-    origin: [
-      'http://localhost:5173',
-      'https://demo-website-1-l2ok.onrender.com',
-    ],
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-    credentials: true,
-  })
-);
-
+// ---------- BASIC MIDDLEWARE ----------
+app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-app.use(express.json());
-
-// serve uploaded images
-app.use('/uploads', express.static('uploads'));
-
-/* -------------------- Routes -------------------- */
+// ---------- API ROUTES ----------
 app.use('/api/projects', projectRoutes);
 app.use('/api/clients', clientRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/newsletter', newsletterRoutes);
-app.use('/api/admin', adminAuthRoutes);
+app.use('/api/admin', adminRoutes);
 
-/* -------------------- Database -------------------- */
-connectDB();
-
-/* -------------------- Server -------------------- */
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-	console.log(`🚀 Backend running on port ${PORT}`);
+// ---------- 404 HANDLER (JSON ONLY) ----------
+app.use((req, res) => {
+	res.status(404).json({
+		success: false,
+		message: 'Route not found',
+	});
 });
+
+// ---------- MULTER + GLOBAL ERROR HANDLER ----------
+app.use((err, req, res, next) => {
+	console.error('🔥 ERROR:', err);
+
+	// Multer errors (file size, etc.)
+	if (err instanceof multer.MulterError) {
+		return res.status(400).json({
+			success: false,
+			message: err.message,
+		});
+	}
+
+	// Custom file filter errors
+	if (err.message === 'Only image files are allowed') {
+		return res.status(400).json({
+			success: false,
+			message: err.message,
+		});
+	}
+
+	res.status(err.statusCode || 500).json({
+		success: false,
+		message: err.message || 'Internal Server Error',
+	});
+});
+
+export default app;

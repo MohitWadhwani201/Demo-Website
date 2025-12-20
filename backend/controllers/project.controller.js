@@ -1,29 +1,35 @@
-/** @format */
+import Project from "../models/Project.js";
+import { cropImage } from "../utils/imageCropper.js";
 
-import Project from '../models/Project.js';
-import { cropImage } from '../utils/imageCropper.js';
+export const createProject = async (req, res, next) => {
+  try {
+    const { name, description } = req.body;
 
-export const createProject = async (req, res) => {
-	try {
-		const { name, description } = req.body;
+    if (!req.file) {
+      const err = new Error("Image required");
+      err.statusCode = 400;
+      throw err;
+    }
 
-		if (!req.file) return res.status(400).json({ msg: 'Image required' });
+    const croppedImagePath = await cropImage(req.file.path);
 
-		const croppedImagePath = await cropImage(req.file.path);
+    const project = await Project.create({
+      name,
+      description,
+      image: croppedImagePath,
+    });
 
-		const project = await Project.create({
-			name,
-			description,
-			image: croppedImagePath,
-		});
-
-		res.status(201).json(project);
-	} catch (err) {
-		res.status(500).json({ msg: err.message });
-	}
+    res.status(201).json(project);
+  } catch (err) {
+    next(err);
+  }
 };
 
-export const getProjects = async (req, res) => {
-	const projects = await Project.find().sort({ createdAt: -1 });
-	res.json(projects);
+export const getProjects = async (req, res, next) => {
+  try {
+    const projects = await Project.find().sort({ createdAt: -1 });
+    res.json(projects);
+  } catch (err) {
+    next(err);
+  }
 };

@@ -1,12 +1,15 @@
+/** @format */
 
-import Contact from "../models/Contact.js";
+import Contact from '../models/Contact.js';
 
-export const createContact = async (req, res) => {
+export const createContact = async (req, res, next) => {
 	try {
 		const { fullName, email, mobile, city } = req.body;
 
 		if (!fullName || !email || !mobile || !city) {
-			return res.status(400).json({ msg: "All fields are required" });
+			const err = new Error('All fields are required');
+			err.statusCode = 400;
+			throw err;
 		}
 
 		const contact = await Contact.create({
@@ -17,19 +20,19 @@ export const createContact = async (req, res) => {
 		});
 
 		res.status(201).json({
-			msg: "Contact form submitted successfully",
+			msg: 'Contact form submitted successfully',
 			contact,
 		});
 	} catch (err) {
-		res.status(500).json({ msg: err.message });
+		next(err);
 	}
 };
 
-export const getContacts = async (req, res) => {
+export const getContacts = async (req, res, next) => {
 	try {
 		const contacts = await Contact.find().sort({ createdAt: -1 });
 		res.json(contacts);
 	} catch (err) {
-		res.status(500).json({ msg: err.message });
+		next(err);
 	}
 };

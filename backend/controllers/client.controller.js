@@ -3,11 +3,15 @@
 import Client from '../models/Client.js';
 import { cropImage } from '../utils/imageCropper.js';
 
-export const createClient = async (req, res) => {
+export const createClient = async (req, res, next) => {
 	try {
 		const { name, designation, description } = req.body;
 
-		if (!req.file) return res.status(400).json({ msg: 'Image required' });
+		if (!req.file) {
+			const err = new Error('Image required');
+			err.statusCode = 400;
+			throw err;
+		}
 
 		const croppedImagePath = await cropImage(req.file.path);
 
@@ -20,10 +24,15 @@ export const createClient = async (req, res) => {
 
 		res.status(201).json(client);
 	} catch (err) {
-		res.status(500).json({ msg: err.message });
+		next(err);
 	}
 };
 
-export const getClients = async (req, res) => {
-	res.json(await Client.find());
+export const getClients = async (req, res, next) => {
+	try {
+		const clients = await Client.find();
+		res.json(clients);
+	} catch (err) {
+		next(err);
+	}
 };
