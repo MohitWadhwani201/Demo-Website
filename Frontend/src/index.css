@@ -847,7 +847,7 @@ body {
 .hero {
 	min-height: 85vh;
 	background: linear-gradient(rgba(30, 41, 59, 0.55), rgba(30, 41, 59, 0.55)),
-		url('sebastian-herrmann-O2o1hzDA7iE-unsplash.jpg') center / cover
+		url('/sebastian-herrmann-O2o1hzDA7iE-unsplash.jpg') center / cover
 			no-repeat;
 }
 
@@ -996,7 +996,7 @@ body {
 .footer-cta {
 	height: 250px;
 	background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-		url('Screenshot from 2025-12-20 11-22-42.png') top / cover no-repeat;
+		url('/Screenshot from 2025-12-20 11-22-42.png') top / cover no-repeat;
 	padding: 40px;
 	text-align: center;
 	padding-top: 50px;
