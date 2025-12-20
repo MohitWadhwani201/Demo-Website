@@ -21,7 +21,7 @@ app.use(
 	cors({
 		origin: [
 			'http://localhost:5173',
-			'https://demo-website-1-l2ok.onrender.com',
+			'https://demo-website-1-l2ok.onrender.com/',
 		],
 		methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
 		credentials: true,
