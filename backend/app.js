@@ -5,7 +5,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import multer from 'multer';
 
-import projectRoutes from './routes/project.routes.js';
+import projectRoutes from './routes/project.route.js';
 import clientRoutes from './routes/client.routes.js';
 import contactRoutes from './routes/contact.routes.js';
 import newsletterRoutes from './routes/newsletter.routes.js';
