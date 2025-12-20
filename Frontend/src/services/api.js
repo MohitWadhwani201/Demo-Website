@@ -1,6 +1,6 @@
 /** @format */
 
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const fetchProjects = async () =>
 	fetch(`${BASE_URL}/projects`).then((res) => res.json());
