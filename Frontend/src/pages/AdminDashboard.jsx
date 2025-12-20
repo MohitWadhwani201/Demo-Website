@@ -1,4 +1,4 @@
-
+/** @format */
 
 import { useEffect, useState } from 'react';
 import {
@@ -35,7 +35,6 @@ export default function AdminDashboard() {
 		image: null,
 	});
 
-	/* ---------- FETCH ALL DATA ---------- */
 	const loadAll = async () => {
 		setContacts(await fetchContacts(token));
 		setSubscribers(await fetchSubscribers(token));
@@ -47,7 +46,6 @@ export default function AdminDashboard() {
 		loadAll();
 	}, []);
 
-	/* ---------- SUBMIT PROJECT ---------- */
 	const submitProject = async () => {
 		const formData = new FormData();
 		formData.append('name', projectData.name);
@@ -59,7 +57,6 @@ export default function AdminDashboard() {
 		loadAll();
 	};
 
-	/* ---------- SUBMIT CLIENT ---------- */
 	const submitClient = async () => {
 		const formData = new FormData();
 		formData.append('name', clientData.name);
@@ -76,7 +73,6 @@ export default function AdminDashboard() {
 		<div className='admin-dashboard'>
 			<h1>Admin Dashboard</h1>
 
-			{/* ================= ADD PROJECT ================= */}
 			<div className='admin-section'>
 				<h2>Add Project</h2>
 				<div className='admin-form'>
@@ -111,7 +107,6 @@ export default function AdminDashboard() {
 				</div>
 			</div>
 
-			{/* ================= ADD CLIENT ================= */}
 			<div className='admin-section'>
 				<h2>Add Client</h2>
 				<div className='admin-form'>
@@ -155,27 +150,39 @@ export default function AdminDashboard() {
 				</div>
 			</div>
 
-			{/* ================= PROJECT LIST ================= */}
 			<div className='admin-section'>
 				<h2>Projects</h2>
 				<div className='admin-grid'>
 					{projects.map((p) => (
 						<div key={p._id} className='admin-card'>
 							<img src={`http://localhost:5000/${p.image}`} />
+
 							<strong>{p.name}</strong>
+
+							<p className='admin-card-desc'>{p.description}</p>
+
+							<p className='admin-card-meta'>ID: {p._id}</p>
 						</div>
 					))}
 				</div>
 			</div>
 
-			{/* ================= CLIENT LIST ================= */}
 			<div className='admin-section'>
 				<h2>Clients</h2>
 				<div className='admin-grid'>
 					{clients.map((c) => (
-						<div key={c._id} className='admin-card'>
+						<div
+							key={c._id}
+							className='admin-card client-card-admin'>
 							<img src={`http://localhost:5000/${c.image}`} />
+
 							<strong>{c.name}</strong>
+
+							<p className='admin-client-role'>{c.designation}</p>
+
+							<p className='admin-client-desc'>{c.description}</p>
+
+							<p className='admin-card-meta'>ID: {c._id}</p>
 						</div>
 					))}
 				</div>
@@ -191,7 +198,6 @@ export default function AdminDashboard() {
 				))}
 			</div>
 
-			{/* ================= SUBSCRIBERS ================= */}
 			<div className='admin-section'>
 				<h2>Newsletter Subscribers</h2>
 				{subscribers.map((s) => (
