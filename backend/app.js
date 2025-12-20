@@ -5,11 +5,11 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import multer from 'multer';
 
-import projectRoutes from './routes/projectRoutes.js';
-import clientRoutes from './routes/clientRoutes.js';
-import contactRoutes from './routes/contactRoutes.js';
-import newsletterRoutes from './routes/newsletterRoutes.js';
-import adminRoutes from './routes/adminRoutes.js';
+import projectRoutes from './routes/project.routes.js';
+import clientRoutes from './routes/client.routes.js';
+import contactRoutes from './routes/contact.routes.js';
+import newsletterRoutes from './routes/newsletter.routes.js';
+import adminRoutes from './routes/adminAuth.routes.js';
 
 dotenv.config();
 
