@@ -155,7 +155,12 @@ export default function AdminDashboard() {
 				<div className='admin-grid'>
 					{projects.map((p) => (
 						<div key={p._id} className='admin-card'>
-							<img src={`http://localhost:5000/${p.image}`} />
+							<img
+								src={`${
+									import.meta.env.VITE_API_URL
+								}/${p.image.replace(/^\/+/, '')}`}
+								alt={p.name}
+							/>
 
 							<strong>{p.name}</strong>
 
@@ -174,7 +179,12 @@ export default function AdminDashboard() {
 						<div
 							key={c._id}
 							className='admin-card client-card-admin'>
-							<img src={`http://localhost:5000/${c.image}`} />
+							<img
+								src={`${
+									import.meta.env.VITE_API_URL
+								}/${c.image.replace(/^\/+/, '')}`}
+								alt={c.name}
+							/>
 
 							<strong>{c.name}</strong>
 

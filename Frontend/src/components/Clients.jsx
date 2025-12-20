@@ -17,7 +17,13 @@ export default function Clients() {
 			<div className='card-grid'>
 				{clients.map((c) => (
 					<div className='client-card' key={c._id}>
-						<img src={`http://localhost:5000/${c.image}`} />
+						<img
+							src={`${
+								import.meta.env.VITE_API_URL
+							}/${c.image.replace(/^\/+/, '')}`}
+							alt={c.name}
+						/>
+
 						<p>{c.description}</p>
 						<h4>{c.name}</h4>
 						<span>{c.designation}</span>

@@ -18,7 +18,13 @@ export default function Projects() {
 			<div className='card-grid'>
 				{projects.map((p) => (
 					<div className='project-card' key={p._id}>
-						<img src={`http://localhost:5000/${p.image}`} />
+						<img
+							src={`${
+								import.meta.env.VITE_API_URL
+							}/${p.image.replace(/^\/+/, '')}`}
+							alt={p.name}
+						/>
+
 						<h4>{p.name}</h4>
 						<p>{p.description}</p>
 						<button className='read-btn'>Read More</button>
