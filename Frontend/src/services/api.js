@@ -1,5 +1,6 @@
+/** @format */
 
-const BASE_URL = import.meta.env.BASE_URL;
+const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 export const fetchProjects = async () =>
 	fetch(`${BASE_URL}/projects`).then((res) => res.json());
@@ -21,14 +22,12 @@ export const subscribeNewsletter = async (email) =>
 		body: JSON.stringify({ email }),
 	});
 
-
 export const adminLogin = async (credentials) =>
 	fetch(`${BASE_URL}/admin/login`, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(credentials),
 	}).then((res) => res.json());
-
 
 export const fetchContacts = async (token) =>
 	fetch(`${BASE_URL}/contact`, {
